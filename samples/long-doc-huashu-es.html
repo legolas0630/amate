@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     LONG DOCUMENT · English · parchment design system
+     Multi-page A4 white paper / tech report / annual review
+     Flow: cover -> toc -> exec summary -> chapters -> appendix
+     ================================================================== -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Destilando voces al español</title>
+<meta name="author" content="Carlos Cruces">
+<meta name="description" content="Reporte técnico de las demos de Nuwa en español: Octavio Paz y Chavela Vargas.">
+<meta name="keywords" content="skills, español, agentes, validación, Octavio Paz, Chavela Vargas">
+<meta name="generator" content="Amate">
+<style>
+  /* Palatino is a system font, no @font-face needed */
+  @font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+
+  @page {
+    size: A4;
+    margin: 20mm 22mm 22mm 22mm;
+    background: #f4ecd9;
+
+    @top-right {
+      content: string(section-title);
+      font-family: Charter, Georgia, Palatino, serif;
+      font-size: 8pt;
+      color: #6b6a64;
+    }
+
+    @bottom-center {
+      content: counter(page) "  ·  Destilando voces al español";
+      font-family: Charter, Georgia, Palatino, serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment: #f4ecd9;
+    --ivory:     #fbf6ea;
+    --near-black:#141413;
+    --dark-warm: #3d3d3a;
+    --olive:     #504e49;
+    --stone:     #6b6a64;
+    --brand:     #8C1D18;
+    --border:    #e6dcc6;
+    --border-soft:#e3d8c2;
+    --tag-bg:    #E4ECF5;
+
+    --serif: Charter, Georgia,
+             Palatino, "Times New Roman", serif;
+    --sans: var(--serif);
+    --mono:  "JetBrains Mono", "SF Mono", "Fira Code",
+             Consolas, Monaco, monospace;
+
+    --rhythm-module:  14pt;
+    --rhythm-section: 18pt;
+  }
+
+  html, body { background: var(--parchment); }
+
+  @media screen {
+    body { max-width: 210mm; margin: 0 auto; padding: 20mm 22mm 22mm 22mm; }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    line-height: 1.55;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .sans { font-family: var(--sans); }
+
+  /* COVER */
+  .cover {
+    min-height: 240mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40mm 0 0 0;
+    break-after: page;
+  }
+  .cover-eyebrow {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 18pt;
+  }
+  .cover-title {
+    font-size: 40pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.12;
+    letter-spacing: -0.5pt;
+    margin-bottom: 16pt;
+  }
+  .cover-sub {
+    font-family: var(--sans);
+    font-size: 14pt;
+    color: var(--olive);
+    line-height: 1.45;
+    max-width: 85%;
+    margin-bottom: 30pt;
+  }
+  .cover-meta {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--stone);
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+  .cover-meta strong { color: var(--dark-warm); font-weight: 500; }
+
+  /* TOC */
+  .toc { break-after: page; }
+  .toc h2 {
+    font-size: 22pt;
+    font-weight: 500;
+    margin-bottom: var(--rhythm-module);
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6pt 0;
+    border-bottom: 0.3pt dotted var(--border);
+    font-size: 11pt;
+  }
+  .toc-item:last-of-type { border-bottom: none; }
+  .toc-num {
+    color: var(--brand);
+    font-weight: 500;
+    min-width: 30pt;
+    font-variant-numeric: tabular-nums;
+  }
+  .toc-title {
+    flex: 1;
+    color: var(--near-black);
+    padding-left: 6pt;
+    text-decoration: none;
+    /* Stays a block: WeasyPrint 70.0 resolves target-counter to 0 on a flex
+       anchor, so the page numbers below must not sit in a flex container. */
+    display: block;
+  }
+  .toc-title[href]::after {
+    content: target-counter(attr(href), page);
+    color: var(--stone);
+    font-variant-numeric: tabular-nums;
+    float: right;
+  }
+
+  /* HEADINGS */
+  h1 {
+    font-size: 24pt;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.3pt;
+    margin: 0 0 10pt 0;
+    color: var(--near-black);
+    break-after: avoid;
+    string-set: section-title content();
+  }
+  .running-title { string-set: section-title content(); }
+  h2 {
+    font-size: 16pt;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 24pt 0 8pt 0;
+    color: var(--near-black);
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 13pt;
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 18pt 0 6pt 0;
+    color: var(--dark-warm);
+    break-after: avoid;
+  }
+
+  .chapter-num {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--brand);
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 6pt;
+  }
+
+  /* PARAGRAPHS */
+  p { margin: 0 0 10pt 0; line-height: 1.55; color: var(--near-black); widows: 2; orphans: 2; }
+
+  .lead {
+    font-size: 12pt;
+    line-height: 1.55;
+    color: var(--dark-warm);
+    margin-bottom: var(--rhythm-module);
+  }
+
+  .hl { color: var(--brand); font-weight: 500; }
+  strong { font-weight: 500; }
+
+  /* LISTS */
+  ul, ol {
+    margin: 6pt 0 10pt 0;
+    padding-left: 20pt;
+    line-height: 1.55;
+  }
+  ul li::marker { color: var(--brand); }
+  ol li::marker { color: var(--brand); font-weight: 500; }
+
+  /* QUOTE */
+  blockquote, .quote {
+    margin: 12pt 16pt;
+    padding: 4pt 0;
+    color: var(--olive);
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  blockquote .cite, .quote .cite {
+    display: block;
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 4pt;
+  }
+
+  /* CODE */
+  code {
+    font-family: var(--mono);
+    font-size: 9pt;
+    background: var(--ivory);
+    padding: 1pt 4pt;
+    border-radius: 2pt;
+    color: var(--dark-warm);
+  }
+  pre {
+    font-family: var(--mono);
+    font-size: 9pt;
+    line-height: 1.5;
+    background: var(--ivory);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin: 10pt 0;
+    white-space: pre-wrap;
+    color: var(--near-black);
+    break-inside: avoid;
+  }
+  pre code { background: transparent; padding: 0; font-size: inherit; }
+
+  /* TABLE (amate-table) */
+  table, .amate-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 12pt 0;
+    break-inside: avoid;
+  }
+  table th, .amate-table th {
+    text-align: left;
+    font-family: var(--sans);
+    font-weight: 500;
+    color: var(--dark-warm);
+    padding: 6pt 8pt;
+    border-bottom: 0.6pt solid var(--border);
+    background: transparent;
+  }
+  table td, .amate-table td {
+    padding: 5pt 8pt;
+    border-bottom: 0.25pt solid var(--border);
+    vertical-align: top;
+  }
+  table.compact th, .amate-table.compact th { padding: 3pt 6pt; font-size: 8pt; }
+  table.compact td, .amate-table.compact td { padding: 2.5pt 6pt; font-size: 8pt; line-height: 1.4; }
+  table.financial td:not(:first-child), .amate-table.financial td:not(:first-child) {
+    text-align: right; font-variant-numeric: tabular-nums;
+  }
+  table.financial th:not(:first-child), .amate-table.financial th:not(:first-child) { text-align: right; }
+  table.striped tbody tr:nth-child(even) td, .amate-table.striped tbody tr:nth-child(even) td {
+    background: var(--ivory);
+  }
+  table .total td, .amate-table .total td {
+    font-weight: 500; border-top: 0.6pt solid var(--border); border-bottom: none; color: var(--near-black);
+  }
+  /* Outer columns sit on the text edge, so a table lines up with the heading above it.
+     Striped rows keep their inset: the ivory fill needs room around the text. */
+  table:not(.striped) th:first-child, table:not(.striped) td:first-child { padding-left: 0; }
+  table:not(.striped) th:last-child, table:not(.striped) td:last-child { padding-right: 0; }
+
+  /* CALLOUT / TAKEAWAY */
+  .callout {
+    background: var(--ivory);
+    padding: 10pt 14pt;
+    border-radius: 3pt;
+    margin: 12pt 0;
+    line-height: 1.55;
+    break-inside: avoid;
+  }
+  .callout blockquote,
+  .callout .quote {
+    margin: 6pt 0;
+    color: var(--olive);
+  }
+  .callout blockquote:first-child,
+  .callout .quote:first-child { margin-top: 0; }
+  .callout blockquote:last-child,
+  .callout .quote:last-child  { margin-bottom: 0; }
+  .takeaway {
+    background: var(--ivory);
+    border-radius: 4pt;
+    padding: 10pt 14pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .takeaway-label {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--brand);
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 4pt;
+  }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--brand);
+    font-family: var(--sans);
+    font-size: 9pt;
+    font-weight: 500;
+    padding: 1pt 6pt;
+    border-radius: 3pt;
+    letter-spacing: 0.4pt;
+    text-transform: uppercase;
+    margin-right: 4pt;
+  }
+
+  /* FIGURE */
+  figure { margin: 14pt 0; break-inside: avoid; }
+  figure img { max-width: 100%; border-radius: 4pt; }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 6pt;
+    text-align: center;
+  }
+
+  /* CHAPTER BREAK */
+  .chapter { break-before: page; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div>
+    <div class="cover-eyebrow">Reporte técnico</div>
+    <div class="cover-title">Destilando voces<br>al español</div>
+    <div class="cover-sub">Dos demos de perspectiva con validación ciega, hechas con la versión en español de Nuwa.</div>
+  </div>
+  <div class="cover-meta">
+    <strong>Carlos Cruces</strong><br>
+    Versión 1.0 · 2026.12<br>
+    huashu-es
+  </div>
+</section>
+
+<!-- TOC -->
+<section class="toc">
+  <h2>Contents</h2>
+  <div class="toc-item"><span class="toc-num">01</span><a class="toc-title" href="#ch-executive-summary">Executive Summary</a></div>
+  <div class="toc-item"><span class="toc-num">02</span><a class="toc-title" href="#ch-background">Background &amp; Problem Statement</a></div>
+  <div class="toc-item"><span class="toc-num">03</span><a class="toc-title" href="#ch-methodology">Methodology &amp; Findings</a></div>
+  <div class="toc-item"><span class="toc-num">04</span><a class="toc-title" href="#ch-conclusions">Conclusions &amp; Recommendations</a></div>
+  <div class="toc-item"><span class="toc-num">05</span><a class="toc-title" href="#ch-appendix">Appendix</a></div>
+</section>
+
+<!-- Chapter 01 -->
+<section class="chapter" id="ch-executive-summary">
+  <div class="chapter-num">01 · Executive Summary</div>
+  <h1>Executive Summary</h1>
+
+  <p class="lead">
+    Este reporte mide si un skill de perspectiva en español agrega algo verificable frente al mismo modelo sin material. Se probaron dos personas, Octavio Paz y Chavela Vargas, con tres preguntas selladas y un calificador ciego. El resultado es una señal positiva, no una prueba: +3 y +2.
+  </p>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Octavio Paz: 6/6 con Skill contra 3/6 sin Skill (+3) en el set sellado.</li>
+    <li>Chavela Vargas: 6/6 contra 4/6 (+2), justo en el umbral de ruido del método.</li>
+    <li>La ventaja aparece donde el modelo genérico se queda en la impresión general; en los datos archiconocidos se encoge.</li>
+  </ul>
+
+  <div class="takeaway">
+    <div class="takeaway-label">Questions this document answers</div>
+    ¿El skill agrega hechos verificables? ¿Se sostiene fuera de su material? ¿Sirve en una tarea real?
+  </div>
+</section>
+
+<!-- Chapter 02 -->
+<section class="chapter" id="ch-background">
+  <div class="chapter-num">02 · Background</div>
+  <h1>Background &amp; Problem Statement</h1>
+
+  <p class="lead">
+    Antes de medir, hay que acordar qué significa «saber» de alguien: qué es cita, qué es memoria y qué es inferencia.
+  </p>
+
+  <h2>Current State</h2>
+  <p>Los skills de persona se publican a menudo sin validación: una transcripción de entrevistas y una promesa de «hablar como» el personaje. No hay set sellado, no hay brazo de control y no hay registro de fallos.</p>
+
+  <h2>The Core Problem</h2>
+  <p>Sin un brazo sin Skill y un calificador ciego, cualquier mejora percibida puede ser solo el efecto de dar más texto. La adaptación al español añade otra variable: si la traducción rompe una ruta o un disparador, el skill falla antes de razonar.</p>
+
+  <div class="callout">
+    «Una traducción vieja es peor que ninguna.»
+  </div>
+
+  <h2>Metrics of Success</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th>Current</th>
+        <th>Target</th>
+        <th>Diferencia</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Cobertura de hechos</td><td>6/6</td><td>3/6</td><td>+3 puntos</td></tr>
+      <tr><td>Chavela</td><td>6/6</td><td>4/6</td><td>+2 puntos</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- Chapter 03 -->
+<section class="chapter" id="ch-methodology">
+  <div class="chapter-num">03 · Methodology</div>
+  <h1>Methodology &amp; Findings</h1>
+
+  <p class="lead">Se replicó el protocolo de Nuwa: agentes separados, mismo modelo, set sellado y calificador ciego con el orden invertido.</p>
+
+  <h2>Approach</h2>
+  <p>Cada demo se corrió en tres brazos: A con Skill (solo SKILL.md, casebook.md y voice.md, en un directorio aislado), B sin Skill (sin archivos) y J calificador ciego contra los hechos del set. Se califica 0-2 por pregunta; una diferencia de 2 se considera empate.</p>
+
+  <pre><code class="language-python">def analyze(data):
+    """Transform raw data."""
+    return transform(data)</code></pre>
+
+  <h2>Key Findings</h2>
+
+  <h3>Finding 1 - Paz: el contexto cambia la respuesta</h3>
+  <p>En Tlatelolco 1968, el brazo con Skill reproduce la <span class="hl">disponibilidad por carta confidencial</span> y la permanencia hasta fines de octubre; el otro afirma una renuncia pública inmediata que contradice los hechos.</p>
+
+  <h3>Finding 2 - Chavela: la fama achica la ventaja</h3>
+  <p>En la pregunta sobre el dolor hubo empate 2-2: la frase clave ya la sabe el modelo. La diferencia aparece en la fecha del cambio de vestimenta y en la cadena de su regreso, donde el brazo con Skill da datos verificables.</p>
+
+  <blockquote>
+    La diferencia de 2 se considera empate según el manual; +3 pasa el umbral pero sigue siendo señal, no prueba.
+    <span class="cite"> - FIDELITY.md · demos de huashu-es, 2026-12-19</span>
+  </blockquote>
+</section>
+
+<!-- Chapter 04 -->
+<section class="chapter" id="ch-conclusions">
+  <div class="chapter-num">04 · Conclusions</div>
+  <h1>Conclusions &amp; Recommendations</h1>
+
+  <p class="lead">El método sirve, con límites que conviene decir en voz alta.</p>
+
+  <h2>Core Conclusions</h2>
+  <ol>
+    <li>Un skill bien destilado agrega hechos verificables donde el modelo responde con generalidades.</li>
+    <li>La ventaja se mide contra un brazo de control, no contra la sensación de que «suena bien».</li>
+    <li>La adaptación al español necesita pruebas propias: rutas, disparadores y valores de frontmatter.</li>
+  </ol>
+
+  <h2>Recommended Next Steps</h2>
+  <p>Repetir cada demo con más preguntas y más de una corrida; documentar los empates como resultado, no como fracaso; mantener el glosario junto a la traducción.</p>
+
+  <div class="takeaway">
+    <div class="takeaway-label">Call to Action</div>
+    Antes de publicar un skill de persona, corre el brazo sin Skill. Si no puedes mostrar la diferencia, todavía no tienes un producto.
+  </div>
+</section>
+
+<!-- Chapter 05 -->
+<section class="chapter" id="ch-appendix">
+  <div class="chapter-num">05 · Apéndice</div>
+  <h1>Appendix</h1>
+
+  <h2>A. References</h2>
+  <ul>
+    <li>Nuwa (alchaincyf) · framework de destilación de perspectiva</li>
+    <li>huashu-es · PLAN.md y demos/ (Octavio Paz, Chavela Vargas)</li>
+  </ul>
+
+  <h2>B. Glossary</h2>
+  <p><strong>Skill de perspectiva</strong> - Un paquete que describe cómo piensa y habla una persona, con límites declarados y fuentes separadas por tipo.</p>
+  <p><strong>Set sellado</strong> - Preguntas y respuestas reservadas que el agente evaluado no puede leer.</p>
+
+  <h2>C. Acknowledgements</h2>
+  <p>A 花叔 (alchaincyf) por el método original, y a los agentes que corrieron y calificaron las pruebas.</p>
+</section>
+
+</body>
+</html>

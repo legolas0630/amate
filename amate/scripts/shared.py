@@ -161,6 +161,7 @@ HTML_TEMPLATES: dict[str, TemplateSpec] = {
     # Slides (WeasyPrint default)
     "slides-weasy":    TemplateSpec("slides-weasy.html",    0),
     "slides-weasy-en": TemplateSpec("slides-weasy-en.html", 0),
+    "slides-weasy-es": TemplateSpec("slides-weasy-es.html", 0),
     # Social cards: one 1242x1660 page per image; 18 is Xiaohongshu's image cap
     "social-cards":    TemplateSpec("social-cards.html",    18),
     "social-cards-en": TemplateSpec("social-cards-en.html", 18),

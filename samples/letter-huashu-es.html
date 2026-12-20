@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!-- ==================================================================
+     LETTER · English · parchment design system
+     A4 formal letter / memo / recommendation / resignation / statement
+     Characteristics: minimal, serif-led, slightly larger body type
+     ================================================================== -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Adaptar los skills de 花叔 al español</title>
+<meta name="author" content="Carlos Cruces">
+<meta name="description" content="Carta abierta sobre huashu-es, la adaptación al español de los skills de alchaincyf.">
+<meta name="keywords" content="skills, español, agentes, huashu-es">
+<meta name="generator" content="Amate">
+<style>
+  @page {
+    size: A4;
+    margin: 25mm 25mm 25mm 25mm;
+    background: #f4ecd9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment: #f4ecd9;
+    --near-black:#141413;
+    --dark-warm: #3d3d3a;
+    --olive:     #504e49;
+    --stone:     #6b6a64;
+    --brand:     #8C1D18;
+    --ivory:     #fbf6ea;
+    --border:    #e6dcc6;
+    --border-soft:#e3d8c2;
+
+    --serif: Charter, Georgia,
+             Palatino, "Times New Roman", serif;
+    --sans: var(--serif);
+  }
+
+  html, body { background: var(--parchment); }
+
+  @media screen {
+    body { max-width: 210mm; margin: 0 auto; padding: 25mm; }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 11.5pt;
+    line-height: 1.55;
+  }
+
+  .letterhead {
+    text-align: right;
+    margin-bottom: 30pt;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: var(--olive);
+  }
+  .letterhead .sender-name {
+    font-size: 13pt;
+    font-weight: 500;
+    color: var(--near-black);
+    margin-bottom: 4pt;
+  }
+  .letterhead a { color: var(--dark-warm); text-decoration: none; }
+
+  .date {
+    text-align: right;
+    font-size: 10.5pt;
+    color: var(--olive);
+    margin-bottom: 24pt;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .recipient {
+    margin-bottom: 24pt;
+    line-height: 1.5;
+  }
+  .recipient .to {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--stone);
+    letter-spacing: 0.5pt;
+    text-transform: uppercase;
+    margin-bottom: 3pt;
+    font-weight: 500;
+  }
+  .recipient .name {
+    font-size: 12pt;
+    font-weight: 500;
+    color: var(--near-black);
+  }
+  .recipient .org {
+    font-size: 10.5pt;
+    color: var(--olive);
+  }
+
+  .subject {
+    margin-bottom: 24pt;
+  }
+  .subject .label {
+    font-family: var(--sans);
+    font-size: 9pt;
+    color: var(--brand);
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+    margin-bottom: 3pt;
+    font-weight: 500;
+  }
+  .subject .title {
+    font-size: 16pt;
+    font-weight: 500;
+    color: var(--near-black);
+    line-height: 1.25;
+    letter-spacing: -0.2pt;
+  }
+
+  .salutation {
+    margin-bottom: 18pt;
+    font-size: 12pt;
+    color: var(--near-black);
+  }
+
+  .body-content p {
+    margin-bottom: 12pt;
+    text-align: left;
+    line-height: 1.55;
+  }
+  .body-content p:first-child { text-indent: 0; }
+  .body-content p.indent { text-indent: 1.5em; }
+
+  .body-content .hl {
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  .closing {
+    margin-top: 28pt;
+    line-height: 1.55;
+  }
+  .closing .regards {
+    margin-bottom: 30pt;
+    color: var(--near-black);
+  }
+  .closing .signature {
+    font-size: 14pt;
+    font-weight: 500;
+    color: var(--near-black);
+    margin-bottom: 3pt;
+  }
+  .closing .signoff-meta {
+    font-family: var(--sans);
+    font-size: 10pt;
+    color: var(--olive);
+    line-height: 1.5;
+  }
+
+  .attachments {
+    margin-top: 36pt;
+    padding-top: 10pt;
+    border-top: 0.5pt dotted var(--border);
+    font-family: var(--sans);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.55;
+  }
+  .attachments .label {
+    color: var(--brand);
+    margin-right: 6pt;
+    font-weight: 500;
+    letter-spacing: 0.5pt;
+    text-transform: uppercase;
+  }
+
+  /* Memo variant: sans-led, no indent */
+  body.memo {
+    font-family: var(--sans);
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+  body.memo .body-content p { text-indent: 0; margin-bottom: 10pt; }
+
+  /* TABLE (amate-table) */
+  table, .amate-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+    margin: 10pt 0;
+    break-inside: avoid;
+  }
+  table th, .amate-table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--dark-warm);
+    padding: 6pt 8pt;
+    border-bottom: 0.6pt solid var(--border);
+    background: transparent;
+  }
+  table td, .amate-table td {
+    padding: 5pt 8pt;
+    border-bottom: 0.25pt solid var(--border);
+    vertical-align: top;
+  }
+  table.compact th, .amate-table.compact th { padding: 3pt 6pt; font-size: 8pt; }
+  table.compact td, .amate-table.compact td { padding: 2.5pt 6pt; font-size: 8pt; line-height: 1.4; }
+  table.financial td:not(:first-child), .amate-table.financial td:not(:first-child) {
+    text-align: right; font-variant-numeric: tabular-nums;
+  }
+  table.financial th:not(:first-child), .amate-table.financial th:not(:first-child) { text-align: right; }
+  table.striped tbody tr:nth-child(even) td, .amate-table.striped tbody tr:nth-child(even) td {
+    background: var(--ivory);
+  }
+  table .total td, .amate-table .total td {
+    font-weight: 500; border-top: 0.6pt solid var(--border); border-bottom: none; color: var(--near-black);
+  }
+  /* Outer columns sit on the text edge, so a table lines up with the heading above it.
+     Striped rows keep their inset: the ivory fill needs room around the text. */
+  table:not(.striped) th:first-child, table:not(.striped) td:first-child { padding-left: 0; }
+  table:not(.striped) th:last-child, table:not(.striped) td:last-child { padding-right: 0; }
+</style>
+</head>
+<body>
+
+<div class="letterhead">
+  <div class="sender-name">Carlos Cruces</div>
+  <div>huashu-es · Adaptaciones de skills al español</div>
+  <div>Aguascalientes, México · <a href="mailto:carlosfcruces@gmail.com">carlosfcruces@gmail.com</a></div>
+</div>
+
+<div class="date">20 de diciembre de 2026</div>
+
+<div class="recipient">
+  <div class="to">Para</div>
+  <div class="name">A quien lea</div>
+  <div class="org">Comunidad de agentes en español</div>
+</div>
+
+<div class="subject">
+  <div class="label">Asunto</div>
+  <div class="title">Por qué adaptamos skills al español y qué aprendimos</div>
+</div>
+
+<div class="salutation">Estimado/a lector/a::}}</div>
+
+<div class="body-content">
+
+<p>
+Te escribo para compartir huashu-es, una adaptación al español de los skills de 花叔 (alchaincyf), mantenida con crédito y con una capa propia.
+</p>
+
+<p>
+Traducir no basta: conservamos la licencia y el método, y agregamos ejemplos hispanos. En las dos demos de Nuwa, Octavio Paz y Chavela Vargas, el brazo con Skill obtuvo <span class="hl">+3 y +2</span> sobre el modelo sin archivos, medido con un set sellado y calificador ciego.
+</p>
+
+<p>
+Si encuentras un error de traducción o un ejemplo que no suene natural, abre un issue en github.com/legolas0630 antes del 15 de enero. Cada corrección se prueba en Hermes antes de publicarse.
+</p>
+
+<p>
+Gracias por leer y por cuidar el idioma en el que pensamos.
+</p>
+
+</div>
+
+<div class="closing">
+  <div class="regards">
+    Con aprecio,
+  </div>
+
+  <div class="signature">Carlos Cruces</div>
+  <div class="signoff-meta">
+    Mantenedor de huashu-es · Desarrollo de software<br>
+    20 de diciembre de 2026
+  </div>
+</div>
+
+<div class="attachments">
+  <span class="label">Anexos</span>
+  ① PLAN.md · ② Demos: Octavio Paz y Chavela Vargas
+</div>
+
+</body>
+</html>
