@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+assets/examples/*.pdf
+*.png
+!amate/assets/**/*.png

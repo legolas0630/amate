@@ -1,0 +1,10 @@
+weasyprint>=70
+pypdf
+pymupdf
+python-pptx
+markdown
+pygments
+beautifulsoup4
+lxml
+pillow
+pyyaml
