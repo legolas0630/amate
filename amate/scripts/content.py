@@ -363,10 +363,12 @@ def _brief_contract_issues(
             requested_family = "en"
         elif lang_key == "ko" or lang_key.startswith("ko-"):
             requested_family = "ko"
+        elif lang_key == "es" or lang_key.startswith("es-"):
+            requested_family = "en"
         else:
             requested_family = None
         template_family = (
-            "en" if template.endswith("-en")
+            "en" if template.endswith(("-en", "-es"))
             else "ko" if template.endswith("-ko")
             else "cn"
         )

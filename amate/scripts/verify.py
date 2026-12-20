@@ -557,7 +557,7 @@ def verify_target(name: str, source: str, max_pages: int, src_dir: Path) -> list
             issues.append(f"no recognizable font embedded in {out.name}")
         return issues
 
-    is_en = name.endswith("-en")
+    is_en = name.endswith(("-en", "-es"))
     is_ko = name.endswith("-ko")
     expected = EN_PRIMARY_FONTS if is_en else (KO_PRIMARY_FONTS if is_ko else CN_PRIMARY_FONTS)
     if not any(exp in font_name for exp in expected for font_name in embedded):

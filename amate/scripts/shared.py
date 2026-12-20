@@ -139,6 +139,10 @@ HTML_TEMPLATES: dict[str, TemplateSpec] = {
     "long-doc-en":  TemplateSpec("long-doc-en.html",  0),
     "portfolio-en": TemplateSpec("portfolio-en.html", 0),
     "resume-en":    TemplateSpec("resume-en.html",    2),
+    # Spanish
+    "one-pager-es": TemplateSpec("one-pager-es.html", 1),
+    "letter-es":    TemplateSpec("letter-es.html",    1),
+    "resume-es":    TemplateSpec("resume-es.html",    2),
     # Korean
     "one-pager-ko":     TemplateSpec("one-pager-ko.html",     1),
     "letter-ko":        TemplateSpec("letter-ko.html",        1),
@@ -223,7 +227,7 @@ PUBLIC_DOCUMENT_TEMPLATE_KINDS = {
 
 def public_template_kind(name: str) -> str:
     """Map a registry template name to the public kind it belongs to."""
-    for suffix in ("-en", "-ko"):
+    for suffix in ("-en", "-es", "-ko"):
         if name.endswith(suffix):
             name = name[: -len(suffix)]
             break

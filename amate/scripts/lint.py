@@ -707,7 +707,7 @@ def check_docs(paths: list[str]) -> int:
 # `--sans`, `--mono`, `--latin-ui`) are allowlisted because each locale
 # deliberately uses different fonts.
 
-_VARIANT_SUFFIXES: tuple[str, ...] = ("-en", "-ko")
+_VARIANT_SUFFIXES: tuple[str, ...] = ("-en", "-es", "-ko")
 
 
 def _pair_names() -> list[tuple[str, str]]:
