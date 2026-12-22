@@ -1,8 +1,8 @@
-# Amate · Āmatl
+# Tlacuilo
 
 **Buen contenido merece buen papel. Good content deserves good paper.**
 
-Amate is a Windows-native document design system for AI agents. It turns a
+Tlacuilo is a Windows-native document design system for AI agents. It turns a
 topic, a research note or a rough draft into a polished PDF, PNG or editable
 PowerPoint: resumes, one-pagers, long documents, letters, portfolios, slide
 decks, equity reports, changelogs and social cards, plus deployable landing
@@ -12,17 +12,17 @@ It is a Windows-first adaptation of [Kami](https://github.com/tw93/Kami) (MIT)
 by [Tw93](https://github.com/tw93), reimagined with a Mesoamerican visual
 language instead of a Japanese one.
 
-## Why "Amate"
+## Why "Tlacuilo"
 
-*Āmatl* is paper in Nahuatl, and amate is the bark paper on which Aztec codices
-were painted. The codices were made by *tlacuiloque*, scribe-painters who worked
-in black and red ink (the pair the Mexica called *tlilli tlapalli*). Amate keeps
-that idea: a warm paper ground, a cochineal-red accent and obsidian-black text,
-with templates that read like well-set pages rather than default documents.
+*Tlacuilo* is the Nahuatl word for the scribe-painter who made and painted
+codices. The codices were painted on bark paper; the Mexica worked in black and
+red ink (*tlilli tlapalli*). Tlacuilo keeps that idea: a warm paper ground, a
+cochineal-red accent and obsidian-black text, with templates that read like
+well-set pages rather than default documents.
 
 ## Windows first
 
-Amate runs natively on Windows: no WSL. The rendering stack is
+Tlacuilo runs natively on Windows: no WSL. The rendering stack is
 [WeasyPrint](https://weasyprint.org/) on top of the MSYS2 GTK runtime
 (Pango, Cairo, GDK-Pixbuf).
 
@@ -37,12 +37,12 @@ The setup script installs MSYS2 + Pango when missing, creates `.venv` and
 installs the Python dependencies. Then:
 
 ```bat
-amate.cmd --help
-amate.cmd resume-en
+tlacuilo.cmd --help
+tlacuilo.cmd resume-en
 ```
 
-`amate.cmd` sets `AMATE_GTK_BIN` (default `C:\msys64\mingw64\bin`) and calls the
-skill's `build.py` with the venv interpreter. `AMATE_GTK_BIN` can point at any
+`tlacuilo.cmd` sets `TLACUILO_GTK_BIN` (default `C:\msys64\mingw64\bin`) and calls the
+skill's `build.py` with the venv interpreter. `TLACUILO_GTK_BIN` can point at any
 GTK runtime whose Pango is 1.44 or newer.
 
 ### The Windows fix
@@ -56,14 +56,14 @@ what makes the skill work outside WSL.
 
 ## Use
 
-The skill lives in [`amate/`](amate/) and is read by agents such as Hermes,
+The skill lives in [`tlacuilo/`](tlacuilo/) and is read by agents such as Hermes,
 Claude Code, Codex, Antigravity and OpenCode. Point your agent at it, or call
 the CLI directly:
 
 ```bat
-python amate\scripts\build.py resume-en       :: build one template
-python amate\scripts\build.py --verify        :: build everything + font checks
-python amate\scripts\build.py --deliver mydoc.html content.json
+python tlacuilo\scripts\build.py resume-en       :: build one template
+python tlacuilo\scripts\build.py --verify        :: build everything + font checks
+python tlacuilo\scripts\build.py --deliver mydoc.html content.json
 ```
 
 Agents trigger it from natural requests: *"make a one-pager for my startup"*,
@@ -73,10 +73,10 @@ research into a long doc"*.
 ## Layout
 
 ```
-amate.cmd                 Windows launcher
+tlacuilo.cmd                 Windows launcher
 setup-windows.ps1         GTK + venv + deps
 requirements-windows.txt  Python dependencies
-amate/                    the skill
+tlacuilo/                    the skill
   SKILL.md                agent instructions
   scripts/                build, render, lint, deliver, charts, math
   assets/templates/       document templates (EN / ES-ready / legacy CJK)
@@ -87,7 +87,7 @@ amate/                    the skill
 ## Credits and licenses
 
 - Derived from [Kami](https://github.com/tw93/Kami), MIT, © Tw93. The original
-  license is kept in [`amate/LICENSE`](amate/LICENSE).
+  license is kept in [`tlacuilo/LICENSE`](tlacuilo/LICENSE).
 - GTK runtime: MSYS2 project (LGPL/other upstream licenses).
 - Fonts and audio assets keep their own notices; see `assets/fonts/`.
 
@@ -97,4 +97,4 @@ the focus of this Windows build.
 
 ## License
 
-MIT. See [`amate/LICENSE`](amate/LICENSE).
+MIT. See [`tlacuilo/LICENSE`](tlacuilo/LICENSE).

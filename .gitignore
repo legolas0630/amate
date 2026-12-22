@@ -3,6 +3,6 @@ __pycache__/
 *.pyc
 assets/examples/*.pdf
 *.png
-!amate/assets/**/*.png
+!tlacuilo/assets/**/*.png
 samples/*-visual/
 samples/**/*.log

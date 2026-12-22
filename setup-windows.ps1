@@ -1,10 +1,10 @@
-# Amate · Windows setup
+# Tlacuilo · Windows setup
 # Installs the GTK runtime (Pango/Cairo for WeasyPrint), a Python venv and deps.
 # Usage:  powershell -ExecutionPolicy Bypass -File setup-windows.ps1
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-Write-Host "== Amate Windows setup ==" -ForegroundColor Red
+Write-Host "== Tlacuilo Windows setup ==" -ForegroundColor Red
 
 # 1. GTK runtime: WeasyPrint needs Pango >= 1.44. MSYS2 ships the current one.
 $GtkBin = "C:\msys64\mingw64\bin"
@@ -29,5 +29,5 @@ if (Get-Command uv -ErrorAction SilentlyContinue) {
 }
 
 Write-Host ""
-Write-Host "Done. Run:  amate.cmd --help" -ForegroundColor Green
-Write-Host "The launcher sets AMATE_GTK_BIN automatically."
+Write-Host "Done. Run:  tlacuilo.cmd --help" -ForegroundColor Green
+Write-Host "The launcher sets TLACUILO_GTK_BIN automatically."
